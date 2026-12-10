@@ -313,12 +313,23 @@
 
 @media only screen and (max-width: 768px) {
   .expertise-section {
-    padding-block: 64px;
+    padding-block: 52px;
   }
 
   .expertise-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .expertise-file-label,
+  .expertise-group-title,
+  .expertise-group-count {
+    font-size: 11px;
+  }
+
+  .expertise-chipline {
+    padding: 12px;
+    gap: 8px;
   }
 
   .expertise-chip {

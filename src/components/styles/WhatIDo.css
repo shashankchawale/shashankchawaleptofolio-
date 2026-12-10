@@ -316,62 +316,82 @@
 @media only screen and (max-width: 900px) {
   .whatIDO {
     flex-direction: column;
+    height: auto;
+    padding: 48px 0;
   }
   .what-box h2 {
-    margin: 50px 0;
-    font-size: 55px;
-    line-height: 53px;
+    margin: 0 0 28px;
+    font-size: 44px;
+    line-height: 1.05;
   }
   .what-box:first-child {
-    justify-content: left;
+    justify-content: flex-start;
   }
   .what-box:last-child {
-    height: 500px;
+    height: auto;
   }
   .what-box {
-    width: 500px;
-    max-width: calc(100% - 50px);
-    margin: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .what-box-in {
+    display: flex !important;
+    margin-left: 0;
+    height: auto;
+    width: 100%;
+    gap: 16px;
+  }
+  .what-border1,
+  .what-border2,
+  .what-arrow {
+    display: none;
   }
   .what-content {
     width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 22px 18px;
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
   }
-  .what-box-in {
-    margin-left: 0px;
-    height: 450px;
+  .what-content-in {
+    height: auto;
+    overflow: visible;
+    opacity: 1;
+    animation: none;
   }
   .what-content h5,
   .what-content-flex {
-    opacity: 0;
+    opacity: 1;
     transition: 0.3s;
   }
-  .what-noTouch:hover h5,
-  .what-content-active h5,
-  .what-noTouch:hover .what-content-flex,
-  .what-content-active .what-content-flex {
-    opacity: 1;
+  .what-content h3 {
+    font-size: 22px;
+    margin-bottom: 4px;
   }
-  .what-content {
-    padding: 30px;
+  .what-content h4 {
+    font-size: 13px;
+    opacity: 0.65;
+    margin-bottom: 10px;
   }
   .what-content p {
-    font-size: 11px;
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 0 0 12px;
   }
   .what-noTouch:hover,
-  .what-content-active {
-    padding: 10px 30px;
-  }
-  .what-tags {
-    font-size: 11px;
-  }
-
+  .what-content-active,
   .what-noTouch:hover ~ .what-content,
   .what-box-in:hover .what-noTouch:not(:hover),
   .what-content.what-sibling {
-    padding: 5px 30px;
+    min-height: auto;
+    padding: 22px 18px;
   }
-  .what-content h3 {
-    font-size: 25px;
+  .what-tags {
+    font-size: 12px;
+    padding: 4px 10px;
   }
 }
 @media only screen and (max-width: 550px) {

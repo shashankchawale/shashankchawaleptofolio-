@@ -288,12 +288,12 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 150px;
+  height: 210px;
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgb(9, 9, 11) 12%,
-    rgba(9, 9, 11, 0.85) 55%,
+    rgb(9, 9, 11) 25%,
+    rgba(9, 9, 11, 0.85) 60%,
     transparent 100%
   );
 }
@@ -440,7 +440,11 @@
 
 @media only screen and (max-width: 600px) {
   .services-global-section {
-    padding-block: 64px;
+    padding-block: 52px;
+  }
+
+  .services-header {
+    margin-bottom: 18px;
   }
 
   .services-cards-grid {
@@ -448,7 +452,22 @@
   }
 
   .service-card {
-    padding: 22px;
+    padding: 20px 18px;
+  }
+
+  .globe-frame {
+    min-height: 390px;
+  }
+
+  .globe-canvas-wrap {
+    top: 8px;
+    transform: scale(1.06);
+  }
+
+  .globe-overlay-card {
+    inset-inline: 12px;
+    bottom: 12px;
+    padding: 14px;
   }
 }
 

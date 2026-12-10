@@ -90,6 +90,34 @@ div.resume-button span {
     font-size: 28px;
   }
 }
+@media only screen and (max-width: 767px) {
+  .icons-section {
+    width: 100%;
+    pointer-events: none;
+  }
+  .resume-button {
+    pointer-events: auto;
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    transform: none;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    background: rgba(10, 14, 23, 0.9);
+    border: 1px solid rgba(94, 234, 212, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #eae5ec;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 1.5px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+  .resume-button span {
+    font-size: 15px;
+    color: var(--accentColor);
+  }
+}
 @media only screen and (min-width: 768px) {
   .resume-button {
     transform: none;

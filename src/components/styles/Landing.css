@@ -262,6 +262,61 @@ h2.landing-info-h2 {
   left: 0;
 }
 
+@media screen and (max-width: 767px) {
+  .landing-intro {
+    top: 76px;
+  }
+
+  .landing-intro h2 {
+    font-size: 17px;
+  }
+
+  .landing-intro h1 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  .character-model {
+    height: 74vh;
+    bottom: 64px;
+  }
+
+  .landing-info {
+    width: 100%;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 62px;
+    text-align: center;
+  }
+
+  .landing-info h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  h2.landing-info-h2 {
+    width: 100%;
+    margin: 0;
+    justify-content: center;
+    font-size: clamp(26px, 8vw, 34px);
+    line-height: 1.15;
+  }
+
+  .landing-info h2:not(.landing-info-h2) {
+    margin: -6px 0 0;
+    justify-content: center;
+    font-size: clamp(22px, 6.8vw, 28px);
+    line-height: 1.2;
+  }
+
+  .landing-h2-2,
+  .landing-h2-info-1 {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 @media screen and (min-width: 500px) {
   .landing-circle2 {
     display: block;

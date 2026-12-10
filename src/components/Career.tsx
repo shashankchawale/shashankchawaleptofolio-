@@ -33,7 +33,7 @@ const Career = () => {
       </div>
 
       {/* Education Section */}
-      <div className="career-container" style={{ marginTop: '120px' }}>
+      <div className="career-container career-subsection">
         <h2>
           My <span>Education</span>
         </h2>
@@ -87,7 +87,7 @@ const Career = () => {
       </div>
 
       {/* Awards & Certifications Section */}
-      <div className="career-container" style={{ marginTop: '120px' }}>
+      <div className="career-container career-subsection">
         <h2>
           Awards <span>&</span><br /> Certifications
         </h2>
