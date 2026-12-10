@@ -19,15 +19,15 @@ const imageUrls = [
   "/images/express.webp",
   "/images/mongo.webp",
   "/images/mysql.webp",
-  "/images/typescript.webp",
   "/images/javascript.webp",
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
+const spheres = [...Array(20)].map((_, index) => ({
+  scale: [0.7, 1, 0.8, 1, 1][index % 5],
+  materialIndex: index % imageUrls.length,
 }));
 
 type SphereProps = {
@@ -130,24 +130,31 @@ const TechStack = () => {
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
+      const workEl = document.getElementById("work");
+      if (!workEl) return;
+      const threshold = workEl.getBoundingClientRect().top;
       setIsActive(scrollY > threshold);
     };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    const headerLinks = Array.from(document.querySelectorAll(".header a"));
+    let intervalId: number | undefined;
+    let timeoutId: number | undefined;
+    const onLinkClick = () => {
+      clearInterval(intervalId);
+      clearTimeout(timeoutId);
+      intervalId = window.setInterval(handleScroll, 50);
+      timeoutId = window.setTimeout(() => {
+        clearInterval(intervalId);
+      }, 1000);
+    };
+    headerLinks.forEach((elem) => elem.addEventListener("click", onLinkClick));
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
+      clearInterval(intervalId);
+      clearTimeout(timeoutId);
+      headerLinks.forEach((elem) =>
+        elem.removeEventListener("click", onLinkClick)
+      );
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
@@ -172,7 +179,14 @@ const TechStack = () => {
 
       <Canvas
         shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
+        dpr={[1, 1.5]}
+        gl={{
+          alpha: true,
+          stencil: false,
+          depth: false,
+          antialias: false,
+          powerPreference: "high-performance",
+        }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
         className="tech-canvas"
@@ -184,16 +198,16 @@ const TechStack = () => {
           angle={0.2}
           color="white"
           castShadow
-          shadow-mapSize={[512, 512]}
+          shadow-mapSize={[256, 256]}
         />
         <directionalLight position={[0, 5, -4]} intensity={2} />
         <Physics gravity={[0, 0, 0]}>
           <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
+          {spheres.map(({ scale, materialIndex }, i) => (
             <SphereGeo
               key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
+              scale={scale}
+              material={materials[materialIndex]}
               isActive={isActive}
             />
           ))}

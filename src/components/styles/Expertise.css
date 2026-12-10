@@ -1,0 +1,334 @@
+/* ── Area of Expertise Section ── */
+.expertise-section {
+  position: relative;
+  overflow: clip;
+  background-color: #020408;
+  padding-block: 96px;
+  color: #f4f4f5;
+  z-index: 1;
+}
+
+.expertise-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(2, 3, 4) 0%,
+    rgb(6, 10, 15) 65%,
+    rgb(2, 3, 4) 100%
+  );
+}
+
+.expertise-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    rgba(14, 165, 233, 0.18),
+    transparent 70%
+  );
+}
+
+.expertise-grid-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-image: linear-gradient(
+      to right,
+      rgba(14, 165, 233, 0.15) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.15) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.expertise-streak {
+  position: absolute;
+  height: 1px;
+  width: 140px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(125, 211, 252, 0.55),
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(125, 211, 252, 0.65);
+  animation: expertise-streak-move 9s linear infinite;
+}
+
+.expertise-streak-1 {
+  top: 18%;
+  left: -160px;
+}
+
+.expertise-streak-2 {
+  top: 56%;
+  left: -200px;
+  animation-delay: 4.2s;
+}
+
+@keyframes expertise-streak-move {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(calc(100vw + 240px));
+    opacity: 0;
+  }
+}
+
+.expertise-container {
+  position: relative;
+  z-index: 2;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.expertise-header {
+  margin-inline: auto;
+  display: flex;
+  max-width: 720px;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+/* Shared editorial pill badge + spark lines */
+.section-pill-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid;
+  padding: 5px 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-pill-sky {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.1);
+  color: #bae6fd;
+}
+
+.section-pill-teal {
+  border-color: rgba(45, 212, 191, 0.4);
+  background: rgba(45, 212, 191, 0.1);
+  color: #99f6e4;
+}
+
+.section-pill-cyan {
+  border-color: rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.1);
+  color: #a5f3fc;
+}
+
+.section-pill-spark {
+  position: absolute;
+  right: -20px;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  border-left: 1.5px solid rgba(94, 234, 212, 0.75);
+  border-bottom: 1.5px solid rgba(94, 234, 212, 0.75);
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.section-pill-spark::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 2px;
+  width: 10px;
+  height: 1.5px;
+  background: rgba(94, 234, 212, 0.75);
+  transform: rotate(-32deg);
+}
+
+.expertise-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f4f4f5;
+}
+
+.expertise-subtitle {
+  margin: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #a1a1aa;
+}
+
+.expertise-board {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.expertise-file-label {
+  margin-bottom: 20px;
+  padding: 6px 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.expertise-group {
+  min-inline-size: 0;
+  padding: 12px 4px;
+}
+
+.expertise-group-full {
+  grid-column: 1 / -1;
+}
+
+.expertise-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.expertise-group-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d4d4d8;
+}
+
+.expertise-group-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #71717a;
+}
+
+.expertise-chipline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid;
+  padding: 14px 16px;
+}
+
+.expertise-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.expertise-chip:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.expertise-chip-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.expertise-dot {
+  font-size: 11px;
+  color: #71717a;
+}
+
+/* Color themes per group */
+.expertise-theme-emerald {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.07);
+  color: #6ee7b7;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.12);
+}
+
+.expertise-theme-sky {
+  border-color: rgba(14, 165, 233, 0.3);
+  background: rgba(14, 165, 233, 0.07);
+  color: #7dd3fc;
+  box-shadow: 0 0 24px rgba(14, 165, 233, 0.12);
+}
+
+.expertise-theme-cyan {
+  border-color: rgba(6, 182, 212, 0.3);
+  background: rgba(6, 182, 212, 0.07);
+  color: #67e8f9;
+  box-shadow: 0 0 24px rgba(6, 182, 212, 0.12);
+}
+
+.expertise-theme-violet {
+  border-color: rgba(139, 92, 246, 0.3);
+  background: rgba(139, 92, 246, 0.07);
+  color: #c4b5fd;
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.12);
+}
+
+.expertise-theme-amber {
+  border-color: rgba(245, 158, 11, 0.3);
+  background: rgba(245, 158, 11, 0.07);
+  color: #fcd34d;
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.12);
+}
+
+@media only screen and (max-width: 768px) {
+  .expertise-section {
+    padding-block: 64px;
+  }
+
+  .expertise-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .expertise-chip {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expertise-streak {
+    animation: none;
+    display: none;
+  }
+}

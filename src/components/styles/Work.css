@@ -21,30 +21,19 @@
   margin: auto;
 }
 
-/* ── Carousel ── */
-.carousel-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.carousel-track-container {
-  overflow: hidden;
+/* ── Vertical Stacked Projects List ── */
+.work-list {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   border-top: 1px solid #363636;
-  border-bottom: 1px solid #363636;
 }
 
-.carousel-track {
-  display: flex;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-
-.carousel-slide {
-  min-width: 100%;
-  flex-shrink: 0;
+.work-item {
+  width: 100%;
   box-sizing: border-box;
   padding: 50px 0;
+  border-bottom: 1px solid #363636;
 }
 
 .carousel-content {
@@ -105,6 +94,28 @@
   color: #adacac;
   margin: 6px 0 0;
   font-size: 15px;
+}
+
+.carousel-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  color: var(--accentColor);
+  font-size: 14px;
+  font-weight: 400;
+  width: fit-content;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.carousel-live-link:hover {
+  background: rgba(94, 234, 212, 0.15);
+  border-color: var(--accentColor);
+  color: var(--accentColor);
 }
 
 .carousel-image-wrapper {
@@ -321,7 +332,7 @@
     gap: 20px;
   }
 
-  .carousel-slide {
+  .work-item {
     padding: 30px 0;
   }
 
